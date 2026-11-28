@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc"><title id="title">ShopLedger architecture</title><desc id="desc">The browser calls Express routers. Seven numbered steps trace checkout. A separate print route recalculates the invoice.</desc><style>text{font-family:sans-serif;fill:#17364a}.name{font-weight:bold}.small{fill:#415c6b}</style>
+<rect x="0" y="0" width="1200" height="800" rx="8" fill="#f5f8fa"/>
+<text x="32" y="47" font-size="32" class="name">ShopLedger architecture</text>
+<rect x="901" y="21" width="20" height="20" rx="8" fill="#ffc975"/>
+<text x="932" y="37" font-size="15" class="">Invoice ticket</text>
+<rect x="32" y="70" width="274" height="82" rx="8" fill="#d9eaf2"/>
+<text x="48" y="101" font-size="20" class="name">public/  ·  Browser UI</text>
+<text x="48" y="129" font-size="16" class="">index.html and js/app.js</text>
+<text x="318" y="119" font-size="28" class="">→</text>
+<rect x="355" y="70" width="813" height="82" rx="8" fill="#d9eaf2"/>
+<text x="375" y="101" font-size="20" class="name">server.js  ·  Express</text>
+<text x="375" y="129" font-size="16" class="">Serves public/   •   Mounts four routers at /api   •   Handles GET /orders/:id/invoice directly</text>
+<text x="32" y="190" font-size="20" class="name">API routers   /   routes/</text>
+<rect x="32" y="204" width="278" height="66" rx="8" fill="#e4edf2"/>
+<text x="45" y="229" font-size="17" class="name">products.js</text>
+<text x="45" y="254" font-size="15" class="">Catalog and coupons</text>
+<rect x="318" y="204" width="278" height="66" rx="8" fill="#e4edf2"/>
+<text x="331" y="229" font-size="17" class="name">orders.js</text>
+<text x="331" y="254" font-size="15" class="">Place, list, view, cancel</text>
+<rect x="604" y="204" width="278" height="66" rx="8" fill="#e4edf2"/>
+<text x="617" y="229" font-size="17" class="name">customers.js</text>
+<text x="617" y="254" font-size="15" class="">Accounts and settlements</text>
+<rect x="890" y="204" width="278" height="66" rx="8" fill="#e4edf2"/>
+<text x="903" y="229" font-size="17" class="name">reports.js</text>
+<text x="903" y="254" font-size="15" class="">Reports, preview and export</text>
+<rect x="32" y="292" width="720" height="478" rx="8" fill="#ffffff"/>
+<text x="50" y="326" font-size="23" class="name">Placing an order</text>
+<path d="M66 365V714" fill="none" stroke="#aac7d2" stroke-width="2"/>
+<circle cx="66" cy="366" r="14" fill="#d9eaf2"/>
+<text x="61" y="371" font-size="15" class="name">1</text>
+<text x="94" y="369" font-size="17" class="name">POST /api/orders</text>
+<text x="94" y="392" font-size="14" class="small">public/js/app.js submits the cart to routes/orders.js.</text>
+<circle cx="66" cy="424" r="14" fill="#d9eaf2"/>
+<text x="61" y="429" font-size="15" class="name">2</text>
+<text x="94" y="427" font-size="17" class="name">store.read() → inventory.find() → inventory.check()</text>
+<text x="94" y="450" font-size="14" class="small">Load the JSON file, resolve catalog prices and HSN codes, then check stock.</text>
+<circle cx="66" cy="482" r="14" fill="#d9eaf2"/>
+<text x="61" y="487" font-size="15" class="name">3</text>
+<text x="94" y="485" font-size="17" class="name">pricing.subtotal() → coupons.validate()</text>
+<text x="94" y="508" font-size="14" class="small">Normalize the coupon and check eligibility against the subtotal.</text>
+<circle cx="66" cy="540" r="14" fill="#d9eaf2"/>
+<text x="61" y="545" font-size="15" class="name">4</text>
+<text x="94" y="543" font-size="17" class="name">pricing.computeTotals()</text>
+<text x="94" y="566" font-size="14" class="small">Allocate the discount across lines, apply HSN GST to each discounted line, then sum tax.</text>
+<circle cx="66" cy="598" r="14" fill="#d9eaf2"/>
+<text x="61" y="603" font-size="15" class="name">5</text>
+<text x="94" y="601" font-size="17" class="name">ledger.chargeOrderToKhata()  ·  credit sales only</text>
+<text x="94" y="624" font-size="14" class="small">Check the customer’s credit limit and update the billed amount and balance.</text>
+<circle cx="66" cy="656" r="14" fill="#d9eaf2"/>
+<text x="61" y="661" font-size="15" class="name">6</text>
+<text x="94" y="659" font-size="17" class="name">inventory.reserve() → orders.add()</text>
+<text x="94" y="682" font-size="14" class="small">Deduct stock, assign the order ID and save item snapshots and checkout totals in memory.</text>
+<circle cx="66" cy="714" r="14" fill="#d9eaf2"/>
+<text x="61" y="719" font-size="15" class="name">7</text>
+<text x="94" y="717" font-size="17" class="name">store.appendAudit() → store.write() → HTTP 201</text>
+<text x="94" y="740" font-size="14" class="small">Record ORDER_CREATED, write data/db.json and return the saved order.</text>
+<rect x="770" y="292" width="398" height="478" rx="8" fill="#ffffff"/>
+<text x="788" y="326" font-size="21" class="name">Modules   /   lib/</text>
+<text x="788" y="355" font-size="15" class="name">store.js</text>
+<text x="896" y="355" font-size="15" class="">JSON reads, writes and audit log</text>
+<text x="788" y="380" font-size="15" class="name">inventory.js</text>
+<text x="896" y="380" font-size="15" class="">Stock checks and deductions</text>
+<text x="788" y="405" font-size="15" class="name">coupons.js</text>
+<text x="896" y="405" font-size="15" class="">Eligibility and discounts</text>
+<text x="788" y="430" font-size="15" class="name">pricing.js</text>
+<text x="896" y="430" font-size="15" class="">Checkout totals</text>
+<text x="788" y="455" font-size="15" class="name">tax.js</text>
+<text x="896" y="455" font-size="15" class="">HSN rates and GST split</text>
+<text x="788" y="480" font-size="15" class="name">ledger.js</text>
+<text x="896" y="480" font-size="15" class="">Khata charges and settlements</text>
+<text x="788" y="505" font-size="15" class="name">orders.js</text>
+<text x="896" y="505" font-size="15" class="">Order records and cancellation</text>
+<text x="788" y="530" font-size="15" class="name">dates.js</text>
+<text x="896" y="530" font-size="15" class="">Dates and fiscal years</text>
+<text x="788" y="555" font-size="15" class="name">reports.js</text>
+<text x="896" y="555" font-size="15" class="">Dashboard and reconciliation</text>
+<rect x="782" y="571" width="374" height="84" rx="8" fill="#ffc975"/>
+<text x="794" y="594" font-size="17" class="name">invoice.js  ·  Printable invoice</text>
+<text x="794" y="618" font-size="15" class="">render() calls computeInvoiceFigures().</text>
+<text x="794" y="641" font-size="15" class="">Recalculates GST and coupons from config.js.</text>
+<text x="788" y="688" font-size="16" class="name">config.js</text>
+<text x="788" y="711" font-size="15" class="">Shop details, GST slabs and coupon rules</text>
+<text x="788" y="739" font-size="16" class="name">data/db.json</text>
+<text x="788" y="760" font-size="14" class="">Orders, products, customers, settlements and audit</text>
+</svg>
